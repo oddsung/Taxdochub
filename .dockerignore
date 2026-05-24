@@ -1,0 +1,34 @@
+# Reproduce node_modules from lockfile inside the image.
+node_modules
+
+# Build artifacts (rebuilt from source inside the image)
+.next
+out
+build
+dist
+
+# Local data — production runs on a Fly volume mounted at /app/data.
+data
+*.db
+*.db-shm
+*.db-wal
+
+# Local secrets and dev-only configs
+.env.local
+.env.*.local
+.env
+
+# OS / editor noise
+.git
+.github
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# Docs and scripts not needed at runtime
+docs
+scripts
+*.md

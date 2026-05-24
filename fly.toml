@@ -1,0 +1,38 @@
+# fly.toml app configuration file generated for taxdochub on 2026-05-24T15:48:43+09:00
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'taxdochub'
+primary_region = 'nrt'
+
+[build]
+
+[env]
+  DATABASE_PATH = './data/taxdochub.db'
+  EMAIL_PROVIDER = 'resend'
+  NODE_ENV = 'production'
+  USE_CODEF_MOCK = 'false'
+
+[[mounts]]
+  source = 'taxdochub_data'
+  destination = '/app/data'
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    interval = '30s'
+    timeout = '5s'
+    grace_period = '10s'
+    method = 'GET'
+    path = '/'
+
+[[vm]]
+  cpu_kind = 'shared'
+  cpus = 1
+  memory_mb = 512
